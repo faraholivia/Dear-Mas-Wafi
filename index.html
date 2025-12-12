@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Suamiku</title>
+<style>
+:root{--bg:#fff7f9;--card:#ffffff;--accent:#ff6b81;--muted:#6b6b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--muted);background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.wrap{max-width:820px;width:100%}
+.card{background:var(--card);border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:center}
+.title{font-size:28px;margin:0 0 6px;color:#333}
+.subtitle{margin:0 0 18px;color:var(--muted)}
+.heart{font-size:48px;color:var(--accent);transform:translateY(0);animation:beat 1s infinite}
+@keyframes beat{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.photo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:6px solid #fff;margin:12px auto;box-shadow:0 6px 22px rgba(255,107,129,0.14)}
+.poem{font-size:18px;margin:18px 0;color:#444;line-height:1.6}
+.meta{font-size:14px;color:#888;margin-bottom:18px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;box-shadow:0 6px 18px rgba(255,107,129,0.18)}
+.btn:active{transform:translateY(1px)}
+.reveal{max-height:0;overflow:hidden;transition:max-height .6s ease;padding:0 12px}
+.reveal.open{max-height:400px;padding:12px}
+.small{font-size:13px;color:#777}
+footer{margin-top:18px;font-size:13px;color:#aaa}
+/* confetti hearts */
+.confetti{position:absolute;pointer-events:none;left:0;right:0;top:0;bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<div style="position:relative">
+<div style="position:absolute;left:18px;top:18px;font-size:20px;color:#ff9aa2">Untuk Suamiku</div>
+<div style="position:absolute;right:18px;top:18px;"> <span class="heart">❤</span></div>
+</div>
+
+
+<!-- ganti src ke foto kalian kalau mau -->
+<img class="photo" src="foto.jpg" alt="Foto Kita">
+
+
+<h1 class="title">Buat Suamiku</h1>
+<p class="subtitle">Sedikit kata dari aku—yang selalu memilihmu setiap hari.</p>
+
+
+<div class="poem" id="poem">
+<em>Di pagi biasa aku teringat senyummu,</em><br>
+<em>di malam hening aku bersyukur memilikimu.</em><br>
+<br>
+Terima kasih telah menjadi tempatku pulang, teman bicara, dan alasan aku tertawa lebih keras.
+</div>
+
+
+<div class="meta">Klik tombol untuk pesan manis yang lebih panjang ✨</div>
+
+
+<a href="#" class="btn" id="toggleBtn">Buka Pesan</a>
+
+
+<div class="reveal" id="hidden">
+<p style="margin:0 0 10px;">Sayang,</p>
+<p style="margin:0 0 10px;line-height:1.6">Setiap hari bersamamu adalah halaman baru yang ingin selalu aku baca. Kamu membuat hal-hal sederhana menjadi istimewa — secangkir kopi, lelucon pagi, hingga pelukan saat lelah. Aku mencintaimu bukan hanya untuk hari ini, tapi untuk segala hari yang akan datang.</p>
+<p style="margin:0 0 10px">— Always, <strong>Istrimu</strong></p>
+</div>
+
+
+<div style="margin-top:16px">
+<!-- jika mau pakai musik, ganti src ke file mp3 kalian atau link yang diizinkan -->
+<audio id="music" controls style="width:100%;max-width:420px;margin-top:12px">
+<source src="lagu.mp3" type="audio/mpeg">
+(Tambahkan file audio di atribut src untuk memutar lagu.)
+</audio>
+</div>
+
+
+<footer>olivia cantik🥰</footer>
+</div>
+</div>
+
+
+<script>
+const btn = document.getElementById('toggleBtn');
+const hidden = document.getElementById('hidden');
+const music = document.getElementById('music');
+
+
+btn.addEventListener('click', (e) => {
+e.preventDefault();
+hidden.classList.toggle('open');
+if(hidden.classList.contains('open')) btn.textContent = 'Tutup Pesan'; else btn.textContent = 'Buka Pesan';
+// coba mainkan musik otomatis jika ada src
+if(music.querySelector('source') && music.querySelector('source').src){
+try{ music.play(); }catch(e){}
+}
+});
+</script>
+</body>
+</html>
